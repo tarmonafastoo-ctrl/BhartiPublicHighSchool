@@ -16,7 +16,7 @@ const icons = {
   list: 'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4',
   award: 'M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm-4 11-2 7 6-3 6 3-2-7',
   chevron: 'm6 9 6 6 6-6',
-  image: 'M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6M16 8h.01',
+  image: 'logo.jpg',
 }
 
 type IconName = keyof typeof icons

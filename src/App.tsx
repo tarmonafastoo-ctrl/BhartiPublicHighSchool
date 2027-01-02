@@ -177,12 +177,24 @@ function Gallery({ preview = false }: { preview?: boolean }) {
   </section>
 }
 
+const admissionClasses = ['Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9']
+
 function Admissions() {
   const [downloaded, setDownloaded] = useState(false)
   function download(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
-    const draft = `Admission enquiry draft — Bharti Public High School, Jammu\n\nParent or guardian: ${data.get('guardian')}\nClass of interest: ${data.get('class')}\nQuestions: ${data.get('message') || 'None entered.'}\n\nThis draft has not been sent to the school.`
+    const draft = `Admission enquiry draft — Bharti Public High School, Jammu
+
+Student's name: ${data.get('student_name')}
+Parent's name: ${data.get('parent_name')}
+Phone: ${data.get('phone')}
+Email: ${data.get('email') || 'Not provided'}
+Class applying for: ${data.get('class_applying')}
+Student's date of birth: ${data.get('date_of_birth') || 'Not provided'}
+Anything we should know: ${data.get('message') || 'None provided.'}
+
+This draft has not been sent to the school.`
     const url = URL.createObjectURL(new Blob([draft], { type: 'text/plain;charset=utf-8' }))
     const link = document.createElement('a')
     link.href = url
@@ -195,20 +207,49 @@ function Admissions() {
     <div className={`${wrap} grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20`}>
       <div>
         <p className="mb-3 text-sm font-bold tracking-[.17em] text-gold uppercase">Admissions</p>
-        <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">Plan your admission enquiry</h1>
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-[#e0e7f0]">Prepare questions about class availability, eligibility, documents and admission dates before speaking with the school office.</p>
+        <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">Admission enquiry form</h1>
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-[#e0e7f0]">Fill in the details below to prepare an enquiry draft for the school office. Fields marked with an asterisk are required.</p>
         <Link to="/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold hover:underline">School contact information <Icon name="arrow" className="size-4" /></Link>
       </div>
       <form onSubmit={download} onChange={() => setDownloaded(false)} className={`${card} grid gap-4 text-ink`} aria-describedby="draft-note">
-        <h3 className="font-display text-2xl font-semibold">Prepare a draft</h3>
-        <p id="draft-note" className="text-sm leading-relaxed text-[#47566a]">Download a copy for your records. Nothing is submitted to the school or saved by this site.</p>
+        <p id="draft-note" className="text-sm leading-relaxed text-[#47566a]">Download a copy to share with the school office. This website does not send or save your information.</p>
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-1.5 text-sm font-semibold">Parent or guardian name<input name="guardian" autoComplete="name" required maxLength={100} className={field} /></label>
-          <label className="grid gap-1.5 text-sm font-semibold">Class of interest<input name="class" required maxLength={40} className={field} /></label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Student&apos;s name *
+            <input name="student_name" autoComplete="off" required maxLength={100} className={field} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Parent&apos;s name *
+            <input name="parent_name" autoComplete="name" required maxLength={100} className={field} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Phone *
+            <input name="phone" type="tel" autoComplete="tel" required maxLength={40} className={field} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Email
+            <input name="email" type="email" autoComplete="email" maxLength={254} className={field} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Class applying for *
+            <select name="class_applying" required defaultValue="" className={field}>
+              <option value="" disabled>Select a class</option>
+              {admissionClasses.map((item) => (
+                <option key={item} value={item}>{item}</option>
+              ))}
+            </select>
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            Student&apos;s date of birth
+            <input name="date_of_birth" type="date" className={field} />
+          </label>
         </div>
-        <label className="grid gap-1.5 text-sm font-semibold">Questions (optional)<textarea name="message" rows={3} maxLength={1200} className={field} /></label>
+        <label className="grid gap-1.5 text-sm font-semibold">
+          Anything we should know
+          <textarea name="message" rows={4} maxLength={1200} className={field} />
+        </label>
         <button type="submit" className={`${solid} cursor-pointer sm:justify-self-start`}>Download enquiry draft <Icon name="arrow" className="size-4" /></button>
-        {downloaded && <p role="status" className="text-sm font-semibold text-[#315b43]">Your draft is ready to download. It has not been sent.</p>}
+        {downloaded && <p role="status" className="text-sm font-semibold text-[#315b43]">Your enquiry draft is ready to download. It has not been sent to the school.</p>}
       </form>
     </div>
   </section>
